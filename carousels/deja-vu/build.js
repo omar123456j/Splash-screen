@@ -100,13 +100,13 @@ const T = 7;
 const theory = (ic, t, d) => `<div class="th">${ic}<div><div class="tt">${t}</div><div class="td">${d}</div></div></div>`;
 const slides = [
  // 1 HOOK (photo)
- `<div class="photo">${hallway}</div><div class="shade"></div>
+ `<div class="photo top" style="background-image:url(${IMG('girls.jpg')});background-position:58% 40%"></div><div class="shade"></div>
   <div class="stack">${tag}<div class="sp"></div>
     <div class="hook">هل عشتَ هذه<br>اللحظة <span class="o">من قبل؟</span></div>
     <div class="sub">الديجا فو: الظاهرة التي لم يحسمها العلم بعد</div>
     <div class="swipe">اسحب إن كنت تجرؤ ←</div></div>`,
  // 2 WHAT
- `${num(2, T)}<div class="stack">${tag}
+ `<div class="photo faint" style="background-image:url(${IMG('grave.jpg')})"></div>${num(2, T)}<div class="stack">${tag}
     <div class="h1">ما هي الديجا فو؟</div>
     <div class="vis">${eye}</div>
     <div class="p">كلمة فرنسية تعني <b class="o">«سبق أن رأيت»</b><br>شعور مفاجئ بأنك عشت اللحظة نفسها من قبل<br>بكل تفاصيلها… ثم يختفي خلال ثوانٍ</div>
@@ -127,19 +127,19 @@ const slides = [
     <div class="note">وهي أكثر شيوعاً من 15 إلى 25 سنة، وتقلّ مع التقدم في العمر</div>
     ${foot}</div>`,
  // 5 THEORIES
- `${num(5, T)}<div class="stack">${tag}
+ `<div class="photo faint" style="background-image:url(${IMG('forest.jpg')})"></div>${num(5, T)}<div class="stack">${tag}
     <div class="h1">وما لا يفسره العلم</div>
     <div class="ths">${theory(icMulti, 'أكوان موازية', 'لمحة من نسخة أخرى منك تعيش اللحظة نفسها')}${theory(icTime, 'حياة سابقة', 'ذكرى من زمن لا تتذكر أنك عشته')}${theory(icGlitch, 'خلل في المصفوفة', 'كما في فيلم The Matrix: العالم «يعيد» مشهداً')}</div>
     <div class="note warn">⚠ نظريات شائعة، لكنها غير مثبتة علمياً</div>
     ${foot}</div>`,
  // 6 QUESTION (photo)
- `<div class="photo">${mirrorRoom}</div><div class="shade"></div>
+ `<div class="photo top" style="background-image:url(${IMG('woman.jpg')});background-position:50% 25%"></div><div class="shade"></div>
   ${num(6, T)}<div class="stack">${tag}<div class="sp"></div>
     <div class="hook q">متى شعرتَ بها<br><span class="o">آخر مرة؟</span></div>
     <div class="sub">احكِ لنا ماذا حدث بعدها…<br>نحن نقرأ كل التعليقات 👁</div>
     <div class="swipe">اكتب قصتك في التعليقات ↓</div></div>`,
  // 7 CTA
- `<div class="stack cta">${tag}
+ `<div class="photo faint cl" style="background-image:url(${IMG('cloak.jpg')})"></div><div class="stack cta">${tag}
     <div class="logo"><img src="${B('logo-full.png')}"></div>
     <div><div class="h1 c">تابعنا</div><div class="sub">قبل أن تشعر أنك فعلتها من قبل 👁</div></div>
     <div class="pill">Claash AI ← تابِع</div></div>`,
@@ -158,7 +158,9 @@ body:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
 body:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px)}
 .photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.8) contrast(1.1)}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,13,.7) 0,rgba(7,7,13,.05) 30%,rgba(7,7,13,.25) 55%,rgba(7,7,13,.95) 85%)}
+.photo.top{bottom:auto;height:${ig ? 72 : 68}%;-webkit-mask-image:linear-gradient(#000 55%,transparent);filter:contrast(1.15)}
+.photo.faint{opacity:.22;filter:blur(1px)}.photo.cl{opacity:.4;background-position:50% 30%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,13,.75) 0,rgba(7,7,13,0) 22%,rgba(7,7,13,0) 45%,rgba(7,7,13,.85) 70%,#07070D 85%)}
 .stack{position:absolute;inset:0;z-index:3;padding:${ig ? '56px 70px 46px' : '170px 80px 290px'};display:flex;flex-direction:column;align-items:center;justify-content:${ig ? 'space-between' : 'space-evenly'};text-align:center}
 .sp{flex:1}
 .num{position:absolute;z-index:4;top:${ig ? 30 : 100}px;left:60px;font:800 30px C;opacity:.6;direction:ltr}
