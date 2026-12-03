@@ -21,6 +21,10 @@ const fmt = x => (+x.toFixed(2)).toString();
 // ---------- visuals ----------
 const coin = (v, s = 120, cls = '') => `<span class="coin ${cls}" style="--s:${s}px"><b>${v}</b></span>`;
 const coins = (arr, s, hl = []) => `<div class="coins">${arr.map(v => coin(v, s, hl.includes(v) ? 'hl' : '')).join('')}</div>`;
+const IMG = f => 'file://' + path.join(__dirname, 'img', f);
+const REAL = [[5, 85], [10, 91], [20, 92], [50, 94], [100, 99]];
+const realRow = ig => `<div class="realc">${REAL.map(([v, w], i) =>
+  `<img src="${IMG('b' + v + '.png')}" style="width:${Math.round(w * (ig ? 1.95 : 2.35))}px;transform:rotate(${[-8, 6, -4, 7, -6][i]}deg) translateY(${i % 2 ? 14 : -14}px)">`).join('')}</div>`;
 const EL = '<span class="el">…</span>';
 const bdi = t => `<bdi dir="ltr">${t}</bdi>`;
 
@@ -58,7 +62,7 @@ module.exports = ig => {
  `<div class="stack">
     <img class="mark" src="${B('logo-mark.png')}">
     <div class="kicker">علاه كاين${EL}</div>
-    <div class="hookc">${coins([200, 100, 50, 20, 10, 5], S(138))}</div>
+    ${realRow(ig)}
     <div class="h2">${EL} وما كانش <span class="ghost">30</span> ولا <span class="ghost">40</span>؟</div>
     <div class="swipe">ماشي صدفة! زلّق باش تعرف السر ←</div>
   </div>`,
@@ -212,6 +216,8 @@ html,body{width:${W}px;height:${H}px;background:${ORANGE};direction:rtl;overflow
 .card .coin.hl{box-shadow:inset 0 0 0 calc(var(--s)*.06) ${NAVY}, inset 0 0 0 calc(var(--s)*.085) rgba(255,255,255,.35)}
 .hookc .coin:nth-child(odd){transform:rotate(-6deg) translateY(-10px)}.hookc .coin:nth-child(even){transform:rotate(5deg) translateY(10px)}
 
+.realc{display:flex;direction:rtl;align-items:center;justify-content:center;gap:0}
+.realc img{margin:0 -18px;filter:drop-shadow(8px 10px 0 rgba(27,27,58,.85))}
 .ladder{display:flex;flex-direction:column;gap:${ig ? 18 : 30}px}
 .lr{display:flex;align-items:center;gap:30px}
 .lx{font:400 60px L,C;width:170px;text-shadow:3px 3px 0 ${NAVY}}
