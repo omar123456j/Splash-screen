@@ -16,3 +16,11 @@ Source of truth: `template-intro-endcard-1080x1920.png` (approved intro/end card
 - Text: #ECEAF2; accent: brand orange #FF6B1A (glitch offset on headlines).
 - Logo: unmodified original, always shown on its native orange background (orange card/pill).
 - Series tag pill "👁 وقت الرعب والغموض" on every slide. Reference build: `carousels/deja-vu/build.js`.
+
+## Social handle — confirmed by user
+- TikTok / follow handle: **@claash.ai** (profile name "Claash Ai", bio «تابع واستفد»).
+- Use it on every CTA / follow slide and end card from now on, e.g. pill «تابِع @claash.ai».
+- Wrap it in `<bdi dir="ltr">` inside Arabic text.
+
+## Audience note
+- First darija post (coin denominations) got ~3× the views of the fusha posts (843 vs ~240–310). One data point; worth testing more darija.
