@@ -1,0 +1,2 @@
+# Zips are delivery bundles, rebuilt on demand — keep them out of git
+*.zip
