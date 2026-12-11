@@ -24,3 +24,6 @@ Source of truth: `template-intro-endcard-1080x1920.png` (approved intro/end card
 
 ## Audience note
 - First darija post (coin denominations) got ~3× the views of the fusha posts (843 vs ~240–310). One data point; worth testing more darija.
+
+## Output format — confirmed by user (Dec 2026)
+- From now on build **TikTok only** (1080×1920 PNG). No Instagram 1080×1350 version unless the user asks for it again.
